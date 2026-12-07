@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platform Settings — EduNova Admin</title>
+  <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('el-theme') || 'light');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/dashboard.css" rel="stylesheet">
+  <link href="../css/responsive.css" rel="stylesheet">
+</head>
+<body class="dash-body" data-role="admin" data-page="settings" data-root="../">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="dash-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="dash-content">
+      <div class="page-heading">
+        <div>
+          <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li><li class="breadcrumb-item active" aria-current="page">Platform Settings</li></ol></nav>
+          <h1>Platform Settings</h1>
+          <p>Configure how EduNova works for all users.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <nav class="el-card p-2 nav flex-column settings-nav" role="tablist" aria-label="Settings sections">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#s-general" type="button" role="tab"><i class="bi bi-sliders"></i>General</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#s-registration" type="button" role="tab"><i class="bi bi-person-check"></i>Registration</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#s-learning" type="button" role="tab"><i class="bi bi-mortarboard"></i>Learning</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#s-email" type="button" role="tab"><i class="bi bi-envelope"></i>Email</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#s-security" type="button" role="tab"><i class="bi bi-shield-lock"></i>Security</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#s-maintenance" type="button" role="tab"><i class="bi bi-tools"></i>Maintenance</button>
+          </nav>
+        </div>
+        <div class="col-lg-9">
+          <div class="tab-content">
+            <section class="tab-pane fade show active" id="s-general" role="tabpanel">
+              <form class="el-card" data-validate data-success="General settings saved.">
+                <div class="el-card-header"><h5>General</h5></div>
+                <div class="el-card-body">
+                  <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label" for="sName">Platform name</label><input class="form-control" id="sName" value="EduNova" required><div class="invalid-feedback">Platform name is required.</div></div>
+                    <div class="col-md-6"><label class="form-label" for="sEmail">Support email</label><input type="email" class="form-control" id="sEmail" value="support@edunova.so" required><div class="invalid-feedback">Enter a valid email.</div></div>
+                    <div class="col-md-6"><label class="form-label" for="sLang">Default language</label><select class="form-select" id="sLang"><option value="en">English</option><option value="so">Somali</option></select></div>
+                    <div class="col-md-6"><label class="form-label" for="sTz">Timezone</label><select class="form-select" id="sTz"><option selected>Africa/Mogadishu (EAT, UTC+3)</option><option>Africa/Nairobi (EAT, UTC+3)</option><option>UTC</option></select></div>
+                    <div class="col-md-6"><label class="form-label" for="sCurrency">Currency</label><select class="form-select" id="sCurrency"><option>USD ($)</option><option>SOS (Sh.So.)</option><option>KES (KSh)</option></select></div>
+                    <div class="col-md-6"><label class="form-label" for="sLogo">Logo</label><input type="file" class="form-control" id="sLogo" accept="image/*"></div>
+                    <div class="col-12"><label class="form-label" for="sDesc">Platform description (SEO)</label><textarea class="form-control" id="sDesc" rows="2" maxlength="160">EduNova is a modern e-learning platform with expert-led courses, quizzes, assignments and certificates.</textarea></div>
+                  </div>
+                  <div class="d-flex justify-content-end mt-4"><button type="submit" class="btn btn-primary">Save changes</button></div>
+                </div>
+              </form>
+            </section>
+
+            <section class="tab-pane fade" id="s-registration" role="tabpanel">
+              <div class="el-card el-card-body">
+                <h5 class="mb-2">Registration &amp; roles</h5>
+                <div class="toggle-row"><div><div class="fw-semibold">Allow new student sign-ups</div><div class="small text-muted">Anyone can create a student account.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" checked data-setting="Student sign-ups" aria-label="Allow new student sign-ups"></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Require email verification</div><div class="small text-muted">Users must confirm their email before logging in.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" checked data-setting="Email verification" aria-label="Require email verification"></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Instructor applications need approval</div><div class="small text-muted">New instructors are reviewed by an admin first.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" checked data-setting="Instructor approval" aria-label="Instructor approval"></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Allowed email domains</div><div class="small text-muted">Leave empty to allow any domain.</div></div><input class="form-control form-control-sm" style="max-width:240px" placeholder="e.g. simad.edu.so" aria-label="Allowed email domains"></div>
+              </div>
+            </section>
+
+            <section class="tab-pane fade" id="s-learning" role="tabpanel">
+              <div class="el-card el-card-body">
+                <h5 class="mb-2">Learning</h5>
+                <div class="toggle-row"><div><div class="fw-semibold">Courses need admin approval</div><div class="small text-muted">New and updated courses go to the approval queue.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" checked data-setting="Course approval" aria-label="Course approval"></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Issue certificates automatically</div><div class="small text-muted">When a student completes 100% of a course and passes all quizzes.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" checked data-setting="Auto certificates" aria-label="Auto certificates"></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Default quiz pass mark</div><div class="small text-muted">Instructors can override per quiz.</div></div><div class="input-group input-group-sm" style="width:120px"><input type="number" class="form-control" value="70" min="1" max="100" aria-label="Default pass mark"><span class="input-group-text">%</span></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Late submission penalty</div><div class="small text-muted">Applied per day after the deadline.</div></div><div class="input-group input-group-sm" style="width:120px"><input type="number" class="form-control" value="10" min="0" max="100" aria-label="Late penalty"><span class="input-group-text">%</span></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Discussion / Q&amp;A</div><div class="small text-muted">Allow students to ask questions under lessons.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" checked data-setting="Q&A" aria-label="Q&A"></div></div>
+              </div>
+            </section>
+
+            <section class="tab-pane fade" id="s-email" role="tabpanel">
+              <form class="el-card" data-validate data-success="Email settings saved.">
+                <div class="el-card-header"><h5>Email (SMTP)</h5><button type="button" class="btn btn-light btn-sm" id="testEmail"><i class="bi bi-send me-1"></i>Send test email</button></div>
+                <div class="el-card-body">
+                  <div class="row g-3">
+                    <div class="col-md-8"><label class="form-label" for="smtpHost">SMTP host</label><input class="form-control" id="smtpHost" value="smtp.mailprovider.com" required></div>
+                    <div class="col-md-4"><label class="form-label" for="smtpPort">Port</label><input type="number" class="form-control" id="smtpPort" value="587" required></div>
+                    <div class="col-md-6"><label class="form-label" for="smtpUser">Username</label><input class="form-control" id="smtpUser" value="no-reply@edunova.so" autocomplete="off"></div>
+                    <div class="col-md-6"><label class="form-label" for="smtpFrom">From name</label><input class="form-control" id="smtpFrom" value="EduNova"></div>
+                  </div>
+                  <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>SMTP passwords are stored on the server and are never shown in the browser.</p>
+                  <div class="d-flex justify-content-end mt-4"><button type="submit" class="btn btn-primary">Save changes</button></div>
+                </div>
+              </form>
+            </section>
+
+            <section class="tab-pane fade" id="s-security" role="tabpanel">
+              <div class="el-card el-card-body">
+                <h5 class="mb-2">Security</h5>
+                <div class="toggle-row"><div><div class="fw-semibold">Require 2FA for admins &amp; instructors</div><div class="small text-muted">Strongly recommended.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" checked data-setting="2FA for staff" aria-label="Require 2FA for staff"></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Minimum password length</div><div class="small text-muted">Applies to new and changed passwords.</div></div><input type="number" class="form-control form-control-sm" style="width:90px" value="8" min="6" max="32" aria-label="Minimum password length"></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Session timeout</div><div class="small text-muted">Log users out after inactivity.</div></div><select class="form-select form-select-sm" style="width:150px" aria-label="Session timeout"><option>30 minutes</option><option selected>2 hours</option><option>8 hours</option><option>30 days</option></select></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Lock account after failed logins</div><div class="small text-muted">Temporarily lock after 5 failed attempts.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" checked data-setting="Login lockout" aria-label="Login lockout"></div></div>
+              </div>
+            </section>
+
+            <section class="tab-pane fade" id="s-maintenance" role="tabpanel">
+              <div class="el-card el-card-body">
+                <h5 class="mb-2">Maintenance</h5>
+                <div class="toggle-row"><div><div class="fw-semibold">Maintenance mode</div><div class="small text-muted">Only administrators can access the platform while this is on.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="maintenance" aria-label="Maintenance mode"></div></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Clear cache</div><div class="small text-muted">Refresh cached pages and course data.</div></div><button class="btn btn-light btn-sm" id="clearCache">Clear cache</button></div>
+                <div class="toggle-row"><div><div class="fw-semibold">Database backup</div><div class="small text-muted">Last backup: today at 03:00 EAT</div></div><button class="btn btn-light btn-sm" id="backupNow"><i class="bi bi-cloud-arrow-down me-1"></i>Back up now</button></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="dash-footer" id="dash-footer"></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/pages/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — EduNova</title>
+  <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('el-theme') || 'light');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+</head>
+<body data-page="register" data-root="">
+  <div class="auth-wrapper">
+    <aside class="auth-aside">
+      <a href="index.html" class="brand" data-brand></a>
+      <div>
+        <h2 class="mb-4">Start learning in minutes.</h2>
+        <ul class="list-unstyled d-grid gap-3 mb-0">
+          <li class="d-flex gap-3"><span class="icon-box sm tone-primary"><i class="bi bi-collection-play"></i></span><div><strong class="text-white d-block">220+ courses</strong><span class="small">From web development to business and languages.</span></div></li>
+          <li class="d-flex gap-3"><span class="icon-box sm tone-success"><i class="bi bi-graph-up-arrow"></i></span><div><strong class="text-white d-block">Track your progress</strong><span class="small">Dashboards, streaks and learning analytics.</span></div></li>
+          <li class="d-flex gap-3"><span class="icon-box sm tone-warning"><i class="bi bi-award"></i></span><div><strong class="text-white d-block">Earn certificates</strong><span class="small">Shareable proof of your new skills.</span></div></li>
+        </ul>
+      </div>
+      <p class="small mb-0">&copy; 2026 EduNova. All rights reserved.</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-form">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+          <a href="index.html" class="brand d-lg-none" data-brand></a>
+          <a href="index.html" class="small text-muted d-none d-lg-inline"><i class="bi bi-arrow-left me-1"></i>Back to home</a>
+          <div class="d-flex gap-2"><select class="form-select form-select-sm lang-select" aria-label="Language"><option value="en">EN</option><option value="so">SO</option></select>
+            <button class="btn btn-light btn-icon btn-sm" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button></div>
+        </div>
+
+        <h1 class="h3 mb-2">Create your account</h1>
+        <p class="text-muted mb-4">Already have an account? <a href="login.html" class="fw-semibold">Log in</a></p>
+
+        <form id="registerForm" data-validate>
+          <fieldset class="mb-3">
+            <legend class="form-label">I want to</legend>
+            <div class="row g-2">
+              <div class="col-6"><input type="radio" class="btn-check" name="role" id="reg-student" value="student" checked>
+                <label class="role-option" for="reg-student"><span class="icon-box sm tone-primary"><i class="bi bi-book"></i></span><span><strong class="d-block small">Learn</strong><span class="small-xs text-muted">as a student</span></span></label></div>
+              <div class="col-6"><input type="radio" class="btn-check" name="role" id="reg-instructor" value="instructor">
+                <label class="role-option" for="reg-instructor"><span class="icon-box sm tone-success"><i class="bi bi-easel"></i></span><span><strong class="d-block small">Teach</strong><span class="small-xs text-muted">as an instructor</span></span></label></div>
+            </div>
+          </fieldset>
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label for="firstName" class="form-label">First name</label>
+              <input type="text" class="form-control" id="firstName" required minlength="2" autocomplete="given-name">
+              <div class="invalid-feedback">Enter your first name.</div>
+            </div>
+            <div class="col-sm-6">
+              <label for="lastName" class="form-label">Last name</label>
+              <input type="text" class="form-control" id="lastName" required minlength="2" autocomplete="family-name">
+              <div class="invalid-feedback">Enter your last name.</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="regEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required autocomplete="email">
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone number <span class="text-muted fw-normal">(optional)</span></label>
+            <input type="tel" class="form-control" id="phone" placeholder="+252 61 234 5678" pattern="^\+?[0-9\s]{7,16}$" autocomplete="tel">
+            <div class="invalid-feedback">Enter a valid phone number.</div>
+          </div>
+          <div class="mb-3">
+            <label for="regPassword" class="form-label">Password</label>
+            <div class="input-group has-validation">
+              <input type="password" class="form-control" id="regPassword" required minlength="8" data-strength="#strength" autocomplete="new-password">
+              <button class="btn btn-light border" type="button" data-toggle-password="#regPassword" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              <div class="invalid-feedback">Use at least 8 characters.</div>
+            </div>
+            <div class="strength-meter" id="strength"><span></span><span></span><span></span><span></span></div>
+            <div class="form-text">Use 8+ characters with letters, numbers &amp; symbols</div>
+          </div>
+          <div class="mb-3">
+            <label for="regConfirm" class="form-label">Confirm password</label>
+            <input type="password" class="form-control" id="regConfirm" required data-match="#regPassword" autocomplete="new-password">
+            <div class="invalid-feedback">Passwords do not match.</div>
+          </div>
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="terms" required>
+            <label class="form-check-label small" for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+            <div class="invalid-feedback">You must accept the terms to continue.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Create account</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

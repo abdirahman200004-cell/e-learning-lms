@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignments &amp; Grades — EduNova Instructor</title>
+  <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('el-theme') || 'light');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/dashboard.css" rel="stylesheet">
+  <link href="../css/responsive.css" rel="stylesheet">
+</head>
+<body class="dash-body" data-role="instructor" data-page="assignments" data-root="../">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="dash-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="dash-content">
+      <div class="page-heading">
+        <div>
+          <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li><li class="breadcrumb-item active" aria-current="page">Assignments &amp; Grades</li></ol></nav>
+          <h1>Assignments &amp; Grades</h1>
+          <p>Review submissions, give feedback and manage the gradebook.</p>
+        </div>
+        <a href="create-course.html#step-4" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New assignment</a>
+      </div>
+
+      <ul class="nav nav-tabs mb-4" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabReview" type="button" role="tab">Submissions <span class="badge text-bg-warning ms-1" id="pendingCount">3</span></button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGrades" type="button" role="tab">Gradebook</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <section class="tab-pane fade show active el-card table-card" id="tabReview" role="tabpanel">
+          <div class="table-toolbar">
+            <div class="position-relative search-input flex-grow-1">
+              <i class="bi bi-search position-absolute text-muted" style="left:.8rem;top:50%;transform:translateY(-50%)"></i>
+              <input type="search" class="form-control form-control-sm ps-5" id="subSearch" placeholder="Search submissions" aria-label="Search submissions">
+            </div>
+            <select class="form-select form-select-sm" style="width:auto" id="subStatus" aria-label="Filter by status"><option value="">All statuses</option><option>Needs review</option><option>Late</option><option>Graded</option></select>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th>Student</th><th>Assignment</th><th class="hide-mobile">Submitted</th><th>Status</th><th>Grade</th><th class="text-end">Action</th></tr></thead>
+              <tbody id="subTable"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="tableInfo"></span><ul class="pagination pagination-sm mb-0" id="tablePager"></ul></div>
+        </section>
+
+        <section class="tab-pane fade el-card table-card" id="tabGrades" role="tabpanel">
+          <div class="el-card-header"><div><h5>Gradebook — Complete Web Development Bootcamp</h5><span class="small text-muted">Click a score to edit it. Final grade = 40% quizzes + 60% assignments.</span></div>
+            <button class="btn btn-primary btn-sm" id="saveGrades"><i class="bi bi-check2 me-1"></i>Save grades</button></div>
+          <div class="table-responsive">
+            <table class="table" id="gradebook">
+              <thead><tr><th>Student</th><th>Quiz 1</th><th>Quiz 2</th><th>Quiz 3</th><th>Portfolio</th><th>Gallery</th><th>Final</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="dash-footer" id="dash-footer"></footer>
+  </div>
+
+  <!-- Review modal -->
+  <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+      <form id="reviewForm" data-validate>
+        <div class="modal-header"><h5 class="modal-title" id="reviewTitle">Review submission</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <div id="reviewMeta" class="mb-4"></div>
+          <div class="row g-3">
+            <div class="col-md-4"><label class="form-label" for="rvGrade">Score (0–100)</label><input type="number" class="form-control" id="rvGrade" min="0" max="100" required><div class="invalid-feedback">Enter a score between 0 and 100.</div></div>
+            <div class="col-md-4"><label class="form-label" for="rvLetter">Letter grade</label><input class="form-control" id="rvLetter" readonly></div>
+            <div class="col-md-4"><label class="form-label" for="rvLate">Late penalty</label><select class="form-select" id="rvLate"><option value="0">None</option><option value="10">−10%</option><option value="20">−20%</option></select></div>
+            <div class="col-12"><label class="form-label" for="rvFeedback">Feedback for the student</label><textarea class="form-control" id="rvFeedback" rows="4" required minlength="10" placeholder="What went well, and what can be improved?"></textarea><div class="invalid-feedback">Please write at least a short comment (10+ characters).</div></div>
+            <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="rvNotify" checked><label class="form-check-label" for="rvNotify">Notify the student by email</label></div></div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-outline-warning" id="requestResubmit">Request resubmission</button><button type="submit" class="btn btn-primary">Save grade</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/pages/instructor.js"></script>
+</body>
+</html>

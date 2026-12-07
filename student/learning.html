@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning — Complete Web Development Bootcamp — EduNova</title>
+  <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('el-theme') || 'light');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/dashboard.css" rel="stylesheet">
+  <link href="../css/responsive.css" rel="stylesheet">
+</head>
+<!-- learn-mode hides the sidebar for a distraction-free layout (open it with the menu button) -->
+<body class="dash-body learn-mode" data-role="student" data-page="learning" data-root="../">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="dash-main">
+    <header class="topbar" id="topbar"></header>
+
+    <div class="learn-layout">
+      <main class="learn-main">
+        <nav aria-label="breadcrumb" class="mb-3"><ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="my-courses.html">My Courses</a></li>
+          <li class="breadcrumb-item"><a href="../course-details.html?id=1">Complete Web Development Bootcamp</a></li>
+          <li class="breadcrumb-item active" aria-current="page" id="bcLesson">Lesson</li>
+        </ol></nav>
+
+        <!-- Video player (prototype: simulated playback) -->
+        <div class="video-player mb-4" id="player">
+          <div class="video-screen">
+            <button class="play-btn" id="playBtn" aria-label="Play video"><i class="bi bi-play-fill"></i></button>
+            <span class="small opacity-75" id="videoCaption">Click to play lesson</span>
+          </div>
+          <div class="video-controls">
+            <button id="ctrlPlay" aria-label="Play"><i class="bi bi-play-fill"></i></button>
+            <button class="hide-xs" id="ctrlBack" aria-label="Rewind 10 seconds"><i class="bi bi-arrow-counterclockwise"></i></button>
+            <span id="timeLabel" class="text-nowrap">0:00 / 21:15</span>
+            <div class="video-progress" id="videoProgress" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill"></div></div>
+            <button class="hide-xs" aria-label="Captions" id="ctrlCc"><i class="bi bi-badge-cc"></i></button>
+            <select class="form-select form-select-sm bg-transparent text-white border-0 hide-xs" style="width:auto" id="speed" aria-label="Playback speed">
+              <option class="text-dark" value="1">1x</option><option class="text-dark" value="1.25">1.25x</option><option class="text-dark" value="1.5">1.5x</option><option class="text-dark" value="2">2x</option>
+            </select>
+            <button aria-label="Fullscreen" id="ctrlFull"><i class="bi bi-fullscreen"></i></button>
+          </div>
+        </div>
+
+        <!-- Lesson header -->
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+          <div>
+            <span class="small text-primary fw-semibold" id="moduleLabel">Module 3 · Lesson 2</span>
+            <h1 class="h4 mt-1 mb-1" id="lessonTitle">Flexbox Layouts in Practice</h1>
+            <span class="small text-muted">Complete Web Development Bootcamp · Dr. Amina Yusuf</span>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-light btn-icon" id="lessonBookmark" aria-label="Bookmark lesson" title="Bookmark lesson"><i class="bi bi-bookmark"></i></button>
+            <button class="btn btn-light" id="prevLesson"><i class="bi bi-chevron-left"></i><span class="d-none d-sm-inline ms-1">Previous</span></button>
+            <button class="btn btn-primary" id="nextLesson"><span class="d-none d-sm-inline me-1">Next lesson</span><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Lesson tabs -->
+        <div class="el-card">
+          <ul class="nav nav-tabs px-3 pt-2" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabOverview" type="button" role="tab">Overview</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabMaterials" type="button" role="tab">Materials</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabNotes" type="button" role="tab">Notes <span class="badge text-bg-light" id="noteCount">2</span></button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabQa" type="button" role="tab">Q&amp;A <span class="badge text-bg-light" id="qaCount">3</span></button></li>
+          </ul>
+          <div class="tab-content el-card-body">
+            <div class="tab-pane fade show active" id="tabOverview" role="tabpanel">
+              <h5 class="mb-3">About this lesson</h5>
+              <p class="text-muted">In this lesson you will learn how to build flexible, one-dimensional layouts with CSS Flexbox. We'll cover the main axis and cross axis, <code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code> and the <code>flex</code> shorthand, then build a responsive navigation bar and a card row together.</p>
+              <h6 class="mt-4 mb-3">Key takeaways</h6>
+              <ul class="check-list">
+                <li>Understand the difference between flex containers and flex items</li>
+                <li>Align and distribute space along both axes</li>
+                <li>Build a responsive navbar without media queries</li>
+              </ul>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <button class="btn btn-success" id="markComplete"><i class="bi bi-check2-circle me-1"></i>Mark as complete</button>
+                <a href="quiz.html" class="btn btn-light"><i class="bi bi-patch-question me-1"></i>Take module quiz</a>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tabMaterials" role="tabpanel">
+              <h5 class="mb-3">Downloadable materials</h5>
+              <div class="d-grid gap-2">
+                <div class="material-item"><span class="icon-box sm tone-danger"><i class="bi bi-filetype-pdf"></i></span><div class="flex-grow-1"><div class="fw-semibold small">Flexbox Cheat Sheet.pdf</div><div class="small-xs text-muted">PDF · 1.2 MB</div></div><button class="btn btn-light btn-sm" data-download="Flexbox Cheat Sheet.pdf"><i class="bi bi-download"></i></button></div>
+                <div class="material-item"><span class="icon-box sm tone-primary"><i class="bi bi-file-earmark-zip"></i></span><div class="flex-grow-1"><div class="fw-semibold small">Starter Files – Navbar Project.zip</div><div class="small-xs text-muted">ZIP · 340 KB</div></div><button class="btn btn-light btn-sm" data-download="starter-files.zip"><i class="bi bi-download"></i></button></div>
+                <div class="material-item"><span class="icon-box sm tone-success"><i class="bi bi-filetype-html"></i></span><div class="flex-grow-1"><div class="fw-semibold small">Completed Solution.html</div><div class="small-xs text-muted">HTML · 12 KB</div></div><button class="btn btn-light btn-sm" data-download="solution.html"><i class="bi bi-download"></i></button></div>
+                <div class="material-item"><span class="icon-box sm tone-warning"><i class="bi bi-link-45deg"></i></span><div class="flex-grow-1"><div class="fw-semibold small">MDN: Basic concepts of flexbox</div><div class="small-xs text-muted">External resource</div></div><a class="btn btn-light btn-sm" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank" rel="noopener" aria-label="Open link"><i class="bi bi-box-arrow-up-right"></i></a></div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tabNotes" role="tabpanel">
+              <h5 class="mb-3">My notes</h5>
+              <form id="noteForm" class="mb-4">
+                <label for="noteText" class="form-label">Add a note at <span class="text-primary" id="noteTime">0:00</span></label>
+                <textarea class="form-control mb-2" id="noteText" rows="3" placeholder="Write something you want to remember…" required></textarea>
+                <div class="d-flex justify-content-end"><button class="btn btn-primary btn-sm" type="submit"><i class="bi bi-plus-lg me-1"></i>Save note</button></div>
+              </form>
+              <div class="d-grid gap-2" id="noteList"></div>
+            </div>
+
+            <div class="tab-pane fade" id="tabQa" role="tabpanel">
+              <h5 class="mb-3">Questions &amp; discussion</h5>
+              <form id="qaForm" class="d-flex gap-3 mb-3">
+                <span class="avatar sm" style="background:#2563EB">AA</span>
+                <div class="flex-grow-1">
+                  <textarea class="form-control mb-2" id="qaText" rows="2" placeholder="Ask a question about this lesson…" required></textarea>
+                  <div class="d-flex justify-content-end"><button class="btn btn-primary btn-sm" type="submit">Post question</button></div>
+                </div>
+              </form>
+              <div id="qaList"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Curriculum sidebar -->
+      <aside class="learn-aside" aria-label="Course curriculum">
+        <div class="learn-aside-head">
+          <h2 class="h6 mb-2">Course content</h2>
+          <div class="d-flex justify-content-between small mb-1"><span class="text-muted" id="progressText">9 of 19 lessons</span><span class="fw-semibold" id="progressPct">47%</span></div>
+          <div class="progress" role="progressbar" aria-label="Course progress" id="courseProgressBar"><div class="progress-bar" style="width:47%"></div></div>
+        </div>
+        <div class="learn-aside-body" id="curriculumNav"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/pages/learning.js"></script>
+</body>
+</html>

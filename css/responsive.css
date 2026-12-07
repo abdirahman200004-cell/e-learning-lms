@@ -1,0 +1,61 @@
+/* ==========================================================================
+   EduNova LMS — Responsive adjustments (tablet & mobile)
+   ========================================================================== */
+
+/* Large tablets / small laptops */
+@media (max-width: 1199.98px) {
+  .learn-layout { grid-template-columns: 1fr 320px; }
+  .floating-card.fc-1 { left: -8px; }
+  .floating-card.fc-2 { right: -8px; }
+}
+
+/* Tablets: sidebar becomes off-canvas */
+@media (max-width: 991.98px) {
+  .sidebar { transform: translateX(-100%); box-shadow: var(--el-shadow-lg); }
+  .sidebar-open .sidebar { transform: none; }
+  .dash-main { margin-left: 0; }
+  .topbar { padding: 0 1rem; }
+  .dash-content { padding: 1.25rem; }
+  .learn-layout { grid-template-columns: 1fr; }
+  .learn-aside { position: static; height: auto; border-left: 0; border-top: 1px solid var(--el-border); }
+  .learn-aside-body { max-height: 480px; }
+  .section { padding: 64px 0; }
+  .hero { padding-top: calc(var(--el-nav-h) + 40px); padding-bottom: 56px; }
+  .filter-panel { position: static; }
+  .cta-box { padding: 2.5rem 1.75rem; }
+}
+
+/* Phones */
+@media (max-width: 767.98px) {
+  .topbar-search { display: none; }
+  .page-heading h1 { font-size: 1.35rem; }
+  .dash-content { padding: 1rem; }
+  .learn-main { padding: 1rem; }
+  .notif-menu { width: calc(100vw - 24px); }
+  .continue-card .thumb { width: 88px; }
+  .hbar-row { grid-template-columns: 96px 1fr 40px; }
+  .stats-band { padding: 2rem 1.25rem; }
+  .stat-number { font-size: 1.8rem; }
+  .el-card-body { padding: 1.15rem; }
+  .el-card-header { padding: 1rem 1.15rem; }
+  .table-toolbar { padding: .9rem 1.15rem; }
+  .table-toolbar .search-input { max-width: none; flex: 1 1 100%; }
+  .hide-mobile { display: none !important; }
+  .question-text { font-size: 1.05rem; }
+  .welcome-card { padding: 1.5rem; }
+  .otp-inputs input { width: 44px; height: 50px; }
+  .video-controls .hide-xs { display: none; }
+}
+
+@media (max-width: 575.98px) {
+  .hero-search .btn { padding: .6rem .9rem; }
+  .profile-toggle .profile-meta { display: none; }
+  .stepper .step .label { display: none; }
+  .stepper .step { padding: .4rem; }
+}
+
+/* Print: certificates & reports */
+@media print {
+  .sidebar, .topbar, .dash-footer, .no-print { display: none !important; }
+  .dash-main { margin: 0; }
+}
